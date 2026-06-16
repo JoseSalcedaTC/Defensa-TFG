@@ -1,0 +1,50 @@
+@startuml EncajeTFG
+title Encaje empresarial del TFG
+
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam componentStyle rectangle
+skinparam packageStyle rectangle
+skinparam defaultFontName Arial
+skinparam ArrowColor #2F3A4A
+skinparam rectangle {
+  BorderColor #2F3A4A
+  FontColor #18202B
+}
+skinparam component {
+  BorderColor #2F3A4A
+  BackgroundColor #F7FAFC
+}
+skinparam database {
+  BorderColor #2F3A4A
+  BackgroundColor #FFF7E6
+}
+skinparam cloud {
+  BorderColor #2F3A4A
+  BackgroundColor #EEF5FF
+}
+
+actor "Cliente empresarial" as Cliente
+
+rectangle "Theia Craft\nconsultoría B2B" as Theia #E8F5E9
+
+package "Plataforma de gobierno de IA" as Plataforma {
+  component "CAIO Virtual\ntrabajador digital" as CAIO #E3F2FD
+  component "Plataforma base\n- autenticación\n- credenciales\n- agentes\n- auditoría\n- proveedor LLM" as Base #F7FAFC
+  component "Misión FinOps\naportación del TFG" as FinOps #FFF3E0
+  rectangle "Vista Costs\nrevisión operativa" as Costs #FCE4EC
+}
+
+cloud "AWS\nBedrock + Cost Explorer" as AWS
+database "Datos internos\nbilling_data\nllm_usage_logs\naudit_logs" as Datos
+
+Cliente --> Theia : necesidad de gobierno IA
+Theia --> Plataforma : producto empresarial
+Plataforma --> CAIO
+CAIO --> Base : usa capacidades existentes
+Base --> FinOps : habilita el alcance TFG
+FinOps --> AWS : consulta costes y agentes
+FinOps --> Datos : normaliza y audita
+FinOps --> Costs : presenta evidencia
+
+@enduml

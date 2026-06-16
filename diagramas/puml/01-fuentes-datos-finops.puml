@@ -1,0 +1,48 @@
+@startuml FuentesDatosFinOps
+title Fuentes de datos del módulo FinOps
+
+left to right direction
+
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam componentStyle rectangle
+skinparam packageStyle rectangle
+skinparam defaultFontName Arial
+skinparam ArrowColor #2F3A4A
+skinparam rectangle {
+  BorderColor #2F3A4A
+  FontColor #18202B
+}
+skinparam database {
+  BorderColor #2F3A4A
+  BackgroundColor #FFF7E6
+}
+skinparam cloud {
+  BorderColor #2F3A4A
+  BackgroundColor #EEF5FF
+}
+
+rectangle "Usuario\nadmin / regular" as Usuario #E8F5E9
+rectangle "Página Costs\nvista unificada" as Costs #FCE4EC
+rectangle "FastAPI\nbilling / llm / agents" as API #F7FAFC
+
+cloud "AWS Cost Explorer\ncoste histórico Bedrock" as CostExplorer
+database "billing_data\ncoste observado\n+ unmatched_cost" as Billing
+
+database "llm_usage_logs\ncoste LLM estimado\nestimated=true" as LLMLogs
+
+cloud "Amazon Bedrock Agents\nRAG y prompt caching" as Bedrock
+database "audit_logs\noperaciones auditadas" as Audit
+
+Usuario --> Costs
+Costs --> API : consulta datos y acciones
+
+CostExplorer --> API : GetCostAndUsage
+API --> Billing : normaliza / agrega
+LLMLogs --> API : tokens y coste almacenado
+Bedrock --> API : estado, simulación, aplicación
+API --> Audit : evidencia administrativa
+
+API --> Costs : total, agentes, anomalías,\nLLM, RAG, prompt caching
+
+@enduml

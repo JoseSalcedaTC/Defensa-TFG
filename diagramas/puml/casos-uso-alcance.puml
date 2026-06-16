@@ -1,0 +1,33 @@
+@startuml CasosUsoAlcance
+title Casos de uso y alcance
+
+left to right direction
+
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam defaultFontName Arial
+skinparam ArrowColor #2F3A4A
+skinparam rectangle {
+  BorderColor #2F3A4A
+  FontColor #18202B
+}
+
+rectangle "Plataforma base\nTheia Craft" as Base #F7FAFC {
+  rectangle "CU-01  Registrar credenciales AWS\nCU-02  Descubrir agentes en AWS\nCU-03  Gestionar permisos IAM\nCU-04  Autenticarse en la plataforma\nCU-05  Configurar proveedor LLM\nCU-06  Auditoría de actividad" as BaseList #FFFFFF
+}
+
+rectangle "Aportación TFG\nimplementada" as TFG #FFF3E0 {
+  rectangle "Visibilidad de costes\nCU-07  Coste total AWS Bedrock\nCU-08  Coste por agente\nCU-09  Anomalías de gasto" as Must #E8F5E9
+  rectangle "Observabilidad y optimización\nCU-10  Coste LLM estimado\nCU-11  Optimización RAG\nCU-12  Prompt caching controlado" as Should #E3F2FD
+}
+
+rectangle "Evolución futura\nfuera del alcance" as Future #FCE4EC {
+  rectangle "CU-13  Proyección de costes\nCU-14  Alertas de umbral\nCU-15  Informes de consumo\nCU-16  Consolidación de agentes" as FutureList #FFFFFF
+}
+
+BaseList --> Must : habilita
+Must --> Should : amplía
+Should --> FutureList : evoluciona
+
+@enduml

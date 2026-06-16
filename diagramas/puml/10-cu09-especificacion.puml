@@ -1,0 +1,21 @@
+@startuml CU09_Especificacion
+
+title CU-09 - Detectar anomalías de gasto
+
+start
+:Administrador o Actor Tiempo solicita comprobacion;
+if (Hay histórico suficiente?) then (sí)
+  :Sistema construye linea base de 14 dias;
+  :Sistema compara el dia observado;
+  if (Hay desviacion relevante?) then (si)
+    :Sistema muestra anomalia y severidad;
+    :Sistema registra evidencia auditable;
+  else (no)
+    :Sistema registra comprobación sin anomalías;
+  endif
+else (no)
+  :Sistema informa la condicion pendiente;
+endif
+stop
+
+@enduml
